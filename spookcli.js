@@ -55,9 +55,13 @@ function appendLog(entry) {
 // Accent color driven by saved theme
 function accent(text) {
   const cfg = loadConfig();
-  return cfg.theme === 'minimal'
-    ? chalk.hex('#0077CC').bold(text)
-    : chalk.hex('#FF6600').bold(text);
+  switch (cfg.theme) {
+    case 'minimal':  return chalk.hex('#0077CC').bold(text);
+    case 'pumpkin':  return chalk.hex('#CC0000').bold(text);
+    case 'midnight': return chalk.hex('#00E5FF').bold(text);
+    case 'toxic':    return chalk.hex('#FFE600').bold(text);
+    default:         return chalk.hex('#FF6600').bold(text); // classic
+  }
 }
 
 function header()          { return chalk.yellow.bold('\n👻  [SpookCLI] '); }
@@ -338,9 +342,9 @@ function cmdTheme(args) {
     process.exit(0);
   }
   const newTheme = args[setIdx + 1];
-  const themeFile = path.join(__dirname, '.kiro', 'specs', 'themes', `${newTheme}.yaml`);
-  if (!fs.existsSync(themeFile)) {
-    console.error(chalk.red(`Theme "${newTheme}" not found. Available: classic, minimal`));
+  const valid = ['classic', 'minimal', 'pumpkin', 'midnight', 'toxic'];
+  if (!valid.includes(newTheme)) {
+    console.error(chalk.red(`Theme must be one of: ${valid.join(', ')}.`));
     process.exit(1);
   }
   const cfg = loadConfig();

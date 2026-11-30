@@ -1,0 +1,5 @@
+theme: toxic
+foreground: "#39FF14"
+background: "#0A0A0A"
+accent: "#FFE600"
+description: "Near-black background with acid green text and yellow accent. Terminal hacker vibes."

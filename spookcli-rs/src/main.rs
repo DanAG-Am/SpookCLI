@@ -58,7 +58,7 @@ enum Cmd {
 
     /// Get or set terminal theme
     Theme {
-        #[arg(long, value_name = "classic|minimal")]
+        #[arg(long, value_name = "classic|minimal|pumpkin|midnight|toxic")]
         set: Option<String>,
     },
 }
@@ -199,10 +199,12 @@ fn append_log(entry: LogEntry) {
 }
 
 fn accent(text: &str, theme: &str) -> colored::ColoredString {
-    if theme == "minimal" {
-        text.truecolor(0, 119, 204).bold()
-    } else {
-        text.truecolor(255, 102, 0).bold()
+    match theme {
+        "minimal"  => text.truecolor(0,   119, 204).bold(), // blue
+        "pumpkin"  => text.truecolor(204,   0,   0).bold(), // blood red
+        "midnight" => text.truecolor(0,   229, 255).bold(), // cyan
+        "toxic"    => text.truecolor(255, 230,   0).bold(), // yellow
+        _          => text.truecolor(255, 102,   0).bold(), // classic orange
     }
 }
 
@@ -477,8 +479,9 @@ fn cmd_theme(set: Option<String>) {
             );
         }
         Some(new_theme) => {
-            if new_theme != "classic" && new_theme != "minimal" {
-                eprintln!("{}", "Theme must be \"classic\" or \"minimal\".".red());
+            let valid = ["classic", "minimal", "pumpkin", "midnight", "toxic"];
+            if !valid.contains(&new_theme.as_str()) {
+                eprintln!("{}", format!("Theme must be one of: {}.", valid.join(", ")).red());
                 std::process::exit(1);
             }
             cfg.theme = new_theme.clone();

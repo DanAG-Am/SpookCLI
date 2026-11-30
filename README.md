@@ -269,14 +269,20 @@ SpookCLI watches 35 command patterns out of the box. Add your own by editing `.k
 
 ## Themes
 
-| Theme | Background | Foreground | Accent |
-|---|---|---|---|
-| `classic` | `#000000` | `#FFFFFF` | `#FF6600` |
-| `minimal` | `#FFFFFF` | `#000000` | `#0077CC` |
+| Theme | Background | Foreground | Accent | Vibe |
+|---|---|---|---|---|
+| `classic` | `#000000` | `#FFFFFF` | `#FF6600` | Default dark terminal |
+| `minimal` | `#FFFFFF` | `#000000` | `#0077CC` | Clean light mode |
+| `pumpkin` | `#0D0D0D` | `#FF6600` | `#CC0000` | Peak Halloween 🎃 |
+| `midnight` | `#0A0A1A` | `#C9B8E8` | `#00E5FF` | Witching-hour 🌕 |
+| `toxic` | `#0A0A0A` | `#39FF14` | `#FFE600` | Terminal hacker ☢️ |
 
 ```bash
 spookcli theme --set classic
 spookcli theme --set minimal
+spookcli theme --set pumpkin
+spookcli theme --set midnight
+spookcli theme --set toxic
 ```
 
 ---
