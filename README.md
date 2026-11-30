@@ -78,7 +78,11 @@ SpookCLI/
 │   ├── media/
 │   │   └── ghost.svg                  # Activity bar icon
 │   └── package.json                   # Extension manifest
-├── spookcli.js                        # Main CLI entry point
+├── spookcli-rs/                       # Rust binary source
+│   ├── src/
+│   │   └── main.rs                    # Full CLI port in Rust
+│   └── Cargo.toml
+├── spookcli.js                        # Node CLI (reference implementation)
 ├── package.json
 ├── LICENSE
 └── README.md
@@ -100,6 +104,20 @@ SpookCLI/
 ```bash
 git clone https://github.com/DanAG-Am/SpookCLI.git
 cd SpookCLI
+```
+
+**Option A — Rust binary (recommended, no runtime dependencies):**
+```bash
+cd spookcli-rs
+cargo build --release
+# Binary is at spookcli-rs/target/release/spookcli(.exe)
+# Copy it somewhere on your PATH, e.g.:
+cp target/release/spookcli ~/.local/bin/spookcli   # Linux/macOS
+# or add target/release/ to your PATH on Windows
+```
+
+**Option B — Node CLI:**
+```bash
 npm install
 npm install -g .   # makes `spookcli` available system-wide
 ```
@@ -292,7 +310,7 @@ spookcli theme --set classic
 
 ## Roadmap
 
-- [ ] Compile the `spookcli` binary (Rust or Go)
+- [x] Compile the `spookcli` binary (Rust)
 - [x] `spookcli fix` — apply the suggested safe command automatically
 - [x] `spookcli log --last` — persistent run log
 - [x] `spookcli mode --set strict` — block dangerous commands outright instead of warning
