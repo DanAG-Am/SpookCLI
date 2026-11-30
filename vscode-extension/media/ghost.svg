@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Ghost body -->
+  <path d="M20 60 Q20 20 50 20 Q80 20 80 60 L80 85 Q70 75 60 85 Q50 75 40 85 Q30 75 20 85 Z"
+        fill="#FF6600" opacity="0.9"/>
+  <!-- Eyes -->
+  <circle cx="38" cy="52" r="7" fill="#000"/>
+  <circle cx="62" cy="52" r="7" fill="#000"/>
+  <circle cx="40" cy="50" r="3" fill="#fff"/>
+  <circle cx="64" cy="50" r="3" fill="#fff"/>
+</svg>

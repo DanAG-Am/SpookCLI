@@ -1,0 +1,89 @@
+{
+  "name": "spookcli-vscode",
+  "displayName": "SpookCLI 👻",
+  "description": "Haunted terminal guardian — sidebar dashboard for SpookCLI",
+  "version": "1.0.0",
+  "publisher": "spookcli",
+  "repository": { "type": "git", "url": "https://github.com/DanAG-Am/SpookCLI.git" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "spookcli",
+          "title": "SpookCLI",
+          "icon": "media/ghost.svg"
+        }
+      ]
+    },
+    "views": {
+      "spookcli": [
+        {
+          "id": "spookcli.watchedCommands",
+          "name": "👁 Watched Commands"
+        },
+        {
+          "id": "spookcli.runLog",
+          "name": "📜 Run Log"
+        },
+        {
+          "id": "spookcli.status",
+          "name": "⚙️ Status"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "spookcli.refreshLog",
+        "title": "SpookCLI: Refresh Log",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "spookcli.setModeWarn",
+        "title": "SpookCLI: Set Mode → Warn"
+      },
+      {
+        "command": "spookcli.setModeStrict",
+        "title": "SpookCLI: Set Mode → Strict"
+      },
+      {
+        "command": "spookcli.runFix",
+        "title": "SpookCLI: Run Last Fix",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "spookcli.openCommandsYaml",
+        "title": "SpookCLI: Edit Watched Commands"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "spookcli.refreshLog",
+          "when": "view == spookcli.runLog",
+          "group": "navigation"
+        },
+        {
+          "command": "spookcli.runFix",
+          "when": "view == spookcli.runLog",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
