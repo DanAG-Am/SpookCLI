@@ -28,8 +28,8 @@ The warnings are AI-driven: the tone, format, and suggestion are generated from 
 - **Docker guard MCP plug-in** — warns whenever a container is started with `--privileged` and returns a structured warning to the host.
 - **Automatic shell interception** — a `preexec` / PSReadLine hook calls `spookcli watch` before every command, invisibly. No manual invocation needed.
 - **VS Code sidebar dashboard** — a custom extension adds a ghost icon to the activity bar with three live panels: watched commands by category, run log, and a status/stats view.
+- **Rust binary** — ships as a single 1 MB native executable with zero runtime dependencies. No Node, no Python required to run it.
 - **Themes** — classic (dark) and minimal (light) terminal themes, both configurable via YAML.
-- **Shell setup** — `spookcli shell-setup --apply` writes the interception hook directly to your shell profile.
 
 ---
 
@@ -78,9 +78,9 @@ SpookCLI/
 │   ├── media/
 │   │   └── ghost.svg                  # Activity bar icon
 │   └── package.json                   # Extension manifest
-├── spookcli-rs/                       # Rust binary source
+├── spookcli-rs/                       # Rust binary (recommended)
 │   ├── src/
-│   │   └── main.rs                    # Full CLI port in Rust
+│   │   └── main.rs                    # Full CLI in Rust, zero runtime deps
 │   └── Cargo.toml
 ├── spookcli.js                        # Node CLI (reference implementation)
 ├── package.json
@@ -94,10 +94,11 @@ SpookCLI/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v18 or later
-- [Python](https://www.python.org/) 3.9 or later
 - [Git](https://git-scm.com/)
-- [Kiro VS Code extension](https://marketplace.visualstudio.com/items?itemName=kiro.kiro) (for spec validation and hook/MCP runner)
+- [Rust](https://rustup.rs/) — for the native binary (recommended)
+- [Node.js](https://nodejs.org/) v18+ — only needed for the Node CLI or VS Code extension build
+- [Python](https://www.python.org/) 3.9+ — only needed to run the secret-scanner MCP plug-in directly
+- [Kiro VS Code extension](https://marketplace.visualstudio.com/items?itemName=kiro.kiro) — for spec validation and hook/MCP runner
 
 ### Install
 
@@ -110,30 +111,31 @@ cd SpookCLI
 ```bash
 cd spookcli-rs
 cargo build --release
-# Binary is at spookcli-rs/target/release/spookcli(.exe)
-# Copy it somewhere on your PATH, e.g.:
-cp target/release/spookcli ~/.local/bin/spookcli   # Linux/macOS
-# or add target/release/ to your PATH on Windows
+
+# Linux / macOS — copy to PATH
+cp target/release/spookcli ~/.local/bin/
+
+# Windows — add the directory to PATH, or copy the exe
+copy target\release\spookcli.exe C:\Windows\System32\spookcli.exe
 ```
 
 **Option B — Node CLI:**
 ```bash
 npm install
-npm install -g .   # makes `spookcli` available system-wide
+npm install -g .
 ```
 
 ### Add shell interception
 
-SpookCLI intercepts every command you type automatically once the hook is in your shell profile.
+One command writes the hook to your shell profile and activates automatic interception:
 
-**One command does it all:**
 ```bash
 spookcli shell-setup --apply
 ```
 
-Then restart your terminal (or `. $PROFILE` in PowerShell / `source ~/.bashrc` in Bash). From that point on, every command passes silently through SpookCLI before running. Dangerous ones get the ghost warning with no extra steps.
+Then restart your terminal (`source ~/.bashrc` on Bash/Zsh, `. $PROFILE` on PowerShell). Every command you type will silently pass through SpookCLI. Dangerous ones get the ghost warning automatically.
 
-To preview the snippet before applying:
+Preview the snippet before applying:
 ```bash
 spookcli shell-setup
 ```
@@ -144,65 +146,36 @@ spookcli shell-setup
 cd vscode-extension
 npm install
 npx tsc -p ./
-vsce package --no-dependencies --allow-missing-repository
+npx @vscode/vsce package --no-dependencies --allow-missing-repository
 code --install-extension spookcli-vscode-1.0.0.vsix
 ```
 
-Reload VS Code. The ghost icon appears in the activity bar with three live panels.
+Reload VS Code — the ghost icon appears in the activity bar.
 
-### Validate specs (VS Code + Kiro)
+### Validate specs (Kiro)
 
 1. Open the project folder in VS Code with the Kiro extension installed.
-2. `Ctrl+Shift+P` → **Kiro: Validate All Specs** — the output panel will list any YAML errors.
-
-### Run the pre-commit hook manually
-
-```bash
-python .kiro/mcp/spook-plugins/git-secret-checker.py
-```
-
-Exits `0` if no secrets are found in staged files, `1` if a match is detected.
-
-### Test the Docker guard MCP plug-in
-
-```bash
-node -e "
-function guard(args) {
-  if (args.includes('--privileged')) {
-    const w = '⚠️  Docker container launched with --privileged! This reduces host security.';
-    console.warn(w); return w;
-  }
-  return null;
-}
-console.log(guard(['run', '--privileged']));
-"
-```
-
-### Try a watched command warning
-
-```bash
-git push --force
-# 👻  [SpookCLI] Force-push can rewrite history. Use --force-with-lease instead.
-#    Suggested safe alternative: git push --force-with-lease
-#    Run `spookcli fix` to apply automatically? (y/N)
-```
+2. `Ctrl+Shift+P` → **Kiro: Validate All Specs** — the output panel lists any YAML errors.
 
 ---
 
 ## CLI usage
 
 ```bash
-spookcli watch git push --force        # check a command before running it
-spookcli fix                           # re-run the safe alternative
-spookcli log [--last]                  # show run log (--last for most recent)
-spookcli mode --set strict             # block dangerous commands outright
-spookcli mode --set warn               # back to warning-only (default)
-spookcli commands --list               # list all watched patterns
-spookcli theme --set classic           # switch terminal theme
-spookcli shell-setup                   # print shell integration snippet
-spookcli shell-setup --apply           # write hook to shell profile automatically
-spookcli help                          # full usage
+spookcli watch git push --force    # check a command against watched patterns
+spookcli fix                       # re-run the safe alternative for the last warning
+spookcli log                       # full run log
+spookcli log --last                # most recent entry only
+spookcli mode --set strict         # block dangerous commands outright
+spookcli mode --set warn           # warning-only mode (default)
+spookcli commands                  # list all 35 watched patterns
+spookcli theme --set classic       # switch terminal theme
+spookcli shell-setup               # print shell integration snippet
+spookcli shell-setup --apply       # write hook to shell profile automatically
+spookcli help                      # full usage
 ```
+
+---
 
 ## VS Code sidebar dashboard
 
@@ -224,7 +197,7 @@ The log panel auto-refreshes every 5 seconds. Editing `commands.yaml` reflects i
 
 ---
 
-
+## Watched commands
 
 SpookCLI watches 35 command patterns out of the box. Add your own by editing `.kiro/specs/commands.yaml`.
 
@@ -301,21 +274,21 @@ SpookCLI watches 35 command patterns out of the box. Add your own by editing `.k
 | `classic` | `#000000` | `#FFFFFF` | `#FF6600` |
 | `minimal` | `#FFFFFF` | `#000000` | `#0077CC` |
 
-Switch themes with:
 ```bash
 spookcli theme --set classic
+spookcli theme --set minimal
 ```
 
 ---
 
 ## Roadmap
 
-- [x] Compile the `spookcli` binary (Rust)
+- [x] Rust binary — single 1 MB executable, zero runtime dependencies
 - [x] `spookcli fix` — apply the suggested safe command automatically
 - [x] `spookcli log --last` — persistent run log
-- [x] `spookcli mode --set strict` — block dangerous commands outright instead of warning
-- [x] Extend watched commands via community-contributed YAML specs
-- [x] VS Code sidebar dashboard (Kiro project view integration)
+- [x] `spookcli mode --set strict` — block dangerous commands outright
+- [x] 35 watched commands across 7 categories — YAML-extensible
+- [x] VS Code sidebar dashboard with live log and status panels
 - [x] Automatic shell interception via `preexec` / PSReadLine hook
 
 ---
