@@ -1,0 +1,13 @@
+commands:
+  - name: git push --force
+    pattern: "--force"
+    warning: "Force-push can rewrite history. Use --force-with-lease instead."
+    fix: "git push --force-with-lease"
+  - name: docker run privileged
+    pattern: "--privileged"
+    warning: "Running containers with --privileged breaks host isolation."
+    fix: ""
+  - name: npm publish private package
+    pattern: "npm publish"
+    warning: "You are about to publish a private package publicly."
+    fix: ""

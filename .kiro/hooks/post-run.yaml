@@ -1,0 +1,5 @@
+hook:
+  name: post-run
+  event: post-run
+  steps:
+    - run: spookcli log --last

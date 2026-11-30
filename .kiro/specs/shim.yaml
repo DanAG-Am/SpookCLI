@@ -1,0 +1,10 @@
+version: 1
+shim:
+  init_command: |
+    # SpookCLI shell shim – loads the daemon and sets up auto‑completion
+    # This snippet is intended to be added to your shell startup file (e.g. ~/.bashrc)
+    export SPOOKCLI_HOME="${HOME}/.spookcli"
+    # Ensure the binary is on PATH (adjust if you installed elsewhere)
+    export PATH="$PATH:$HOME/.local/bin"
+    # Initialise SpookCLI – registers the pre‑run hook that watches commands
+    eval "$(spookcli init)"

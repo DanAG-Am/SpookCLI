@@ -1,0 +1,7 @@
+hook:
+  name: pre-commit
+  event: pre-commit
+  steps:
+    - run: spookcli scan .
+    - if: "$? != 0"
+      then: "exit 1"
