@@ -1,13 +1,188 @@
 commands:
+
+  # ── Git ───────────────────────────────────────────────────────────────────
   - name: git push --force
-    pattern: "--force"
-    warning: "Force-push can rewrite history. Use --force-with-lease instead."
+    pattern: "git push --force"
+    warning: "Force-push rewrites history and can ruin your teammates' day. 🕯️"
     fix: "git push --force-with-lease"
-  - name: docker run privileged
-    pattern: "--privileged"
-    warning: "Running containers with --privileged breaks host isolation."
+
+  - name: git reset --hard
+    pattern: "git reset --hard"
+    warning: "Hard reset will VANISH your uncommitted changes forever. No spell can bring them back. 🧟"
+    fix: "git stash"
+
+  - name: git clean -fd
+    pattern: "git clean -fd"
+    warning: "This will delete every untracked file and folder — poof, gone into the void. 💀"
+    fix: "git clean --dry-run"
+
+  - name: git rebase main
+    pattern: "git rebase"
+    warning: "Rebasing rewrites commit history. Make sure nobody else is working on this branch. 🕸️"
     fix: ""
-  - name: npm publish private package
+
+  - name: git push origin main directly
+    pattern: "git push origin main"
+    warning: "Pushing directly to main skips code review. Your future self will haunt you. 👻"
+    fix: "git push origin HEAD"
+
+  - name: git stash drop
+    pattern: "git stash drop"
+    warning: "Dropping a stash is permanent — that work disappears into the crypt. 🪦"
+    fix: "git stash list"
+
+  # ── Docker ────────────────────────────────────────────────────────────────
+  - name: docker run --privileged
+    pattern: "docker run --privileged"
+    warning: "Running containers with --privileged hands the keys to your entire host. 🗝️💀"
+    fix: ""
+
+  - name: docker rm -f
+    pattern: "docker rm -f"
+    warning: "Force-removing a running container kills it instantly with no graceful shutdown. 🔪"
+    fix: "docker stop"
+
+  - name: docker system prune -a
+    pattern: "docker system prune -a"
+    warning: "This nukes ALL unused images, containers, volumes, and networks. The whole graveyard. 🪦"
+    fix: "docker system prune"
+
+  - name: docker run --net=host
+    pattern: "--net=host"
+    warning: "Host networking bypasses Docker's network isolation entirely. 🕸️"
+    fix: ""
+
+  # ── npm / Node ────────────────────────────────────────────────────────────
+  - name: npm publish
     pattern: "npm publish"
-    warning: "You are about to publish a private package publicly."
+    warning: "Publishing to npm is permanent — you cannot fully un-publish. Check your package.json first. 🧛"
+    fix: "npm publish --dry-run"
+
+  - name: npm install --unsafe-perm
+    pattern: "--unsafe-perm"
+    warning: "Running install scripts as root is a haunted idea. Malicious packages love this flag. 🕷️"
+    fix: ""
+
+  - name: npx with unknown package
+    pattern: "npx "
+    warning: "npx downloads and runs code from the internet on the spot. Make sure you trust this package. 👁️"
+    fix: ""
+
+  - name: npm ci --legacy-peer-deps
+    pattern: "--legacy-peer-deps"
+    warning: "Skipping peer dependency checks can summon version conflicts you won't notice until production. 🌕"
+    fix: ""
+
+  # ── Shell / filesystem ────────────────────────────────────────────────────
+  - name: rm -rf
+    pattern: "rm -rf"
+    warning: "Recursive force delete has no undo. You are one typo away from catastrophe. ☠️"
+    fix: "trash"
+
+  - name: rm -rf /
+    pattern: "rm -rf /"
+    warning: "🚨 THIS DELETES YOUR ENTIRE FILESYSTEM. STOP. CLOSE THE TERMINAL. WALK AWAY. 🚨"
+    fix: ""
+
+  - name: chmod 777
+    pattern: "chmod 777"
+    warning: "chmod 777 gives everyone on the system full read/write/execute — a security nightmare. 🧿"
+    fix: "chmod 755"
+
+  - name: chown -R root
+    pattern: "chown -R root"
+    warning: "Recursively re-owning files as root can lock you out of your own system. 🔐"
+    fix: ""
+
+  - name: curl pipe to bash
+    pattern: "curl "
+    warning: "Piping curl directly to bash runs arbitrary internet code without inspection. 👀"
+    fix: ""
+
+  - name: wget pipe to bash
+    pattern: "wget "
+    warning: "Piping wget output to bash is the same cauldron as curl | bash. Review the script first. 🧙"
+    fix: ""
+
+  - name: truncate file with redirect
+    pattern: "> /"
+    warning: "Redirecting output to a path starting with / can silently overwrite a system file. 😱"
+    fix: ""
+
+  # ── Databases ─────────────────────────────────────────────────────────────
+  - name: drop database
+    pattern: "DROP DATABASE"
+    warning: "Dropping a database is instant and irreversible without a backup. 🩸"
+    fix: ""
+
+  - name: drop table
+    pattern: "DROP TABLE"
+    warning: "Dropping a table destroys all its data. Make sure you have a recent backup. 🕯️"
+    fix: ""
+
+  - name: truncate table
+    pattern: "TRUNCATE"
+    warning: "TRUNCATE deletes every row immediately, with no row-level logging and no easy rollback. 💀"
+    fix: ""
+
+  - name: delete without where
+    pattern: "DELETE FROM"
+    warning: "DELETE without a WHERE clause wipes the entire table. Are you absolutely sure? 🧟"
+    fix: ""
+
+  - name: mongodump drop
+    pattern: "mongorestore --drop"
+    warning: "Restoring with --drop will DELETE existing collections before importing. 🪦"
+    fix: "mongorestore"
+
+  # ── Cloud / infrastructure ────────────────────────────────────────────────
+  - name: terraform destroy
+    pattern: "terraform destroy"
+    warning: "terraform destroy tears down ALL managed infrastructure. This costs real money and real time to undo. 🌩️"
+    fix: "terraform plan"
+
+  - name: aws s3 rm recursive
+    pattern: "aws s3 rm --recursive"
+    warning: "Recursively deleting an S3 bucket is permanent. Versioning won't save you if it's off. ☁️💀"
+    fix: ""
+
+  - name: kubectl delete namespace
+    pattern: "kubectl delete namespace"
+    warning: "Deleting a namespace destroys every resource inside it — pods, services, secrets, all of it. 🕸️"
+    fix: "kubectl get namespace"
+
+  - name: kubectl delete --all
+    pattern: "kubectl delete --all"
+    warning: "Deleting all resources in a namespace is irreversible and will take down running services. 🔥"
+    fix: ""
+
+  - name: az group delete
+    pattern: "az group delete"
+    warning: "Deleting an Azure resource group removes everything inside it permanently. 🧛"
+    fix: "az group show"
+
+  - name: gcloud projects delete
+    pattern: "gcloud projects delete"
+    warning: "Deleting a GCP project schedules ALL its resources for permanent destruction in 30 days. 👁️"
+    fix: ""
+
+  # ── Secrets & credentials ─────────────────────────────────────────────────
+  - name: env with secrets printed
+    pattern: "printenv"
+    warning: "Printing all env vars may expose secrets, tokens, or passwords to your terminal log. 🕵️"
+    fix: ""
+
+  - name: cat .env
+    pattern: "cat .env"
+    warning: "Reading .env out loud prints your secrets to the terminal and possibly to CI logs. 🧿"
+    fix: ""
+
+  - name: git add .env
+    pattern: "git add .env"
+    warning: "Adding .env to git stages your secrets for the whole world to see. 👻"
+    fix: "echo '.env' >> .gitignore"
+
+  - name: history with token
+    pattern: "export "
+    warning: "Exporting secrets inline saves them to your shell history in plain text. 📜"
     fix: ""
