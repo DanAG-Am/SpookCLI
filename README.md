@@ -88,9 +88,9 @@ SpookCLI/
 ```bash
 git clone https://github.com/DanAG-Am/SpookCLI.git
 cd SpookCLI
+npm install
+npm install -g .   # makes `spookcli` available system-wide
 ```
-
-> SpookCLI has no build step yet — the `.kiro` folder is the entire working artifact for the hackathon submission. The binary (`spookcli`) is the next milestone; see [Roadmap](#roadmap) below.
 
 ### Add the shell shim
 
@@ -146,6 +146,21 @@ git push --force
 
 ---
 
+## CLI usage
+
+```bash
+spookcli watch git push --force        # check a command before running it
+spookcli fix                           # re-run the safe alternative
+spookcli log --last                    # show last intercepted command
+spookcli mode --set strict             # block dangerous commands outright
+spookcli mode --set warn               # back to warning-only (default)
+spookcli commands --list               # show all watched patterns
+spookcli theme --set classic           # switch terminal theme
+spookcli help                          # full usage
+```
+
+---
+
 ## Watched commands
 
 | Command pattern | Warning | Auto-fix |
@@ -173,10 +188,10 @@ spookcli theme --set classic
 ## Roadmap
 
 - [ ] Compile the `spookcli` binary (Rust or Go)
-- [ ] `spookcli fix` — apply the suggested safe command automatically
-- [ ] `spookcli log --last` — persistent run log
-- [ ] `spookcli mode --set strict` — block dangerous commands outright instead of warning
-- [ ] Extend watched commands via community-contributed YAML specs
+- [x] `spookcli fix` — apply the suggested safe command automatically
+- [x] `spookcli log --last` — persistent run log
+- [x] `spookcli mode --set strict` — block dangerous commands outright instead of warning
+- [x] Extend watched commands via community-contributed YAML specs
 - [ ] VS Code sidebar dashboard (Kiro project view integration)
 
 ---

@@ -1,0 +1,27 @@
+{
+  "name": "spookcli",
+  "version": "1.0.0",
+  "description": "A spooky, AI-powered terminal guardian that watches your commands and warns you before you do something you'll regret. Built for the **Kiroween 2026 Hackathon**.",
+  "main": "spookcli.js",
+  "bin": {
+    "spookcli": "./spookcli.js"
+  },
+  "scripts": {
+    "test": "node spookcli.js help"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanAG-Am/SpookCLI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DanAG-Am/SpookCLI/issues"
+  },
+  "homepage": "https://github.com/DanAG-Am/SpookCLI#readme",
+  "dependencies": {
+    "js-yaml": "^5.5.0"
+  }
+}
